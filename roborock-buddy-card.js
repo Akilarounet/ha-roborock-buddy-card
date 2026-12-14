@@ -1,6 +1,6 @@
 // Roborock Buddy Card for Home Assistant - https://github.com/spikey1965/ha-roborock-buddy-card
 // Guide and live demo: https://mymediabuild.uk/home-assistant-roborock-buddy-card/
-// MIT licence. Made by My Media Build.
+// GPL-3.0-or-later licence. Made by My Media Build.
 //
 // A dashboard card for Roborock vacuums on Home Assistant's own Roborock integration: a picture of your robot and its dock
 // that follows what it's doing, the live map, tap-to-pick rooms or drawn zones, controls, mop and dock status, brush and filter life,
@@ -9,7 +9,7 @@
 // Two looks, both free: clean (default, follows your theme) or cartoon (friendly face) - style: clean | cartoon, or Settings > Look
 // type: custom:roborock-buddy-card   (every option is optional - see the README)
 // Languages: English, Spanish and German. It follows Home Assistant's language, or set  language: es | de | en
-const ROBOROCK_BUDDY_VERSION = "1.1.2";
+const ROBOROCK_BUDDY_VERSION = "1.1.3";
 
 // Roborock's own replacement intervals, in hours
 const LIFE = { main_brush: ["Main brush", 300, "mdi:brush"], side_brush: ["Side brush", 200, "mdi:fan"], filter: ["Filter", 150, "mdi:air-filter"],
@@ -1261,6 +1261,9 @@ class RobotVacCard extends HTMLElement {
   async _rulesSave() {
     const L = this._rlist, a = this._anchor; if (!L || !a) return;
     if (a.w !== this._imgW || a.h !== this._imgH) { this._rulesState("The map changed. Close and open the map, then try again.", "bad"); return; }
+    // 1.1.3: save_map writes to whichever floor the robot has loaded. On a card pinned to a map, only save while that map is the loaded one
+    const sel = this._config.map && this._find("select", /selected_map/), loaded = sel && this._st(sel)?.state;
+    if (sel && loaded !== this._config.map) { this._rulesState(`The robot has ${loaded || "another map"} loaded, not ${this._config.map}. Nothing was saved. Load ${this._config.map} first (any clean from this card does that), then save again.`, "bad"); return; }
     const params = [...L.wall.map(w => [1, ...w]), ...L.nogo.map(([x1, y1, x2, y2]) => [0, x1, y1, x2, y1, x2, y2, x1, y2])];
     this._rsaving = true; this._rulesState("Saving\u2026");
     const ok = await this._call("vacuum", "send_command", { command: "save_map", params }, { entity_id: this._v });
@@ -1709,11 +1712,11 @@ const SchedMixin = {
     const row = p => { const on = this._hass.states[p.entity]?.state === "on";
       return `<div class="pg ${on ? "" : "off"}"><div class="t">${esc(p.time)}</div><div><div class="n">${esc(p.name)}</div><div class="d">${daysText(p.days)}</div>
         <div class="s">${p.steps.map((s, i) => `${i + 1}. ${esc(this._stepText(s))}`).join(" → ")}</div></div>
-        <div class="acts2"><button class="sw ${on ? "on" : ""}" data-tog="${p.entity}" title="${on ? "On" : "Off"}"></button><button data-ed="${p.id}" title="Edit"><ha-icon icon="mdi:pencil"></ha-icon></button></div></div>`; };
+        <div class="acts2"><button class="sw ${on ? "on" : ""}" data-tog="${esc(p.entity)}" title="${on ? "On" : "Off"}"></button><button data-ed="${esc(p.id)}" title="Edit"><ha-icon icon="mdi:pencil"></ha-icon></button></div></div>`; };
     const other = e => { const s = this._hass.states[e], on = s.state === "on";
       return `<div class="pg ${on ? "" : "off"}"><div class="t"><ha-icon icon="mdi:cog-outline"></ha-icon></div><div><div class="n">${esc(s.attributes.friendly_name || e)}</div><div class="ro">Set up separately in Home Assistant</div></div>
         <div class="acts2"><button class="sw ${on ? "on" : ""}" data-tog="${e}"></button></div></div>`; };
-    const html = `${nx ? `<div class="nextline"><ha-icon icon="mdi:calendar-clock"></ha-icon><span>Next: <b>${esc(nx.p.name)}</b> · ${when} ${nx.p.time}</span></div>` : ""}
+    const html = `${nx ? `<div class="nextline"><ha-icon icon="mdi:calendar-clock"></ha-icon><span>Next: <b>${esc(nx.p.name)}</b> · ${when} ${esc(nx.p.time)}</span></div>` : ""}
       <div class="prog-list">${(this._progs || []).map(row).join("") || `<div class="ro" style="padding:2px">No programmes yet. Start from a suggestion or make your own.</div>`}${extra.map(other).join("")}</div>
       <div class="seg addseg"><button class="on" id="snew" title="New programme"><ha-icon icon="mdi:plus"></ha-icon><span>New</span></button>
         ${(this._progs || []).length < 3 ? SUGGEST(this._rooms || []).map((s, i) => `<button data-sg="${i}" title="${esc(s.name)}"><ha-icon icon="${s.icon}"></ha-icon><span>${esc(s.name.split(" ")[0])}</span></button>`).join("") : ""}</div>`;
@@ -1763,7 +1766,7 @@ const SchedMixin = {
     const chips = (key, i, opts, cur, icons) => `<div class="chipset">${opts.map(([v, t, ic]) => `<button data-k="${key}" data-i="${i}" data-v="${esc(v)}" class="${String(v) === String(cur) ? "on" : ""}">${ic ? `<ha-icon icon="${ic}"></ha-icon>` : ""}${esc(t)}</button>`).join("")}</div>`;
     const steps = p.steps.map((s, i) => `<div class="step"><div class="sh"><span>Step ${i + 1}</span>
         ${i ? `<button data-up="${i}" title="Move up"><ha-icon icon="mdi:arrow-up"></ha-icon></button>` : ""}${p.steps.length > 1 ? `<button data-rm="${i}" title="Remove step"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>` : ""}</div>
-      <div><small>Rooms</small><div class="chipset">${(this._rooms || []).map(([id, n]) => `<button data-room="${id}" data-i="${i}" class="${s.rooms.includes(Number(id)) ? "on" : ""}"><ha-icon icon="${roomIcon(n)}"></ha-icon>${esc(n)}</button>`).join("")}</div></div>
+      <div><small>Rooms</small><div class="chipset">${(this._rooms || []).map(([id, n]) => `<button data-room="${esc(id)}" data-i="${i}" class="${s.rooms.includes(Number(id)) ? "on" : ""}"><ha-icon icon="${roomIcon(n)}"></ha-icon>${esc(n)}</button>`).join("")}</div></div>
       ${canMop ? `<div><small>Clean with</small>${chips("mode", i, modes, s.mode)}</div>` : ""}
       <div class="row2">${s.mode !== "mop" ? `<div class="wide"><small>Suction</small>${chips("fan", i, fans.map(f => [f, nice(f), ICON[f]]), s.fan)}</div>` : ""}
         ${s.mode !== "vacuum" && waters.length ? `<div><small>Mop water</small>${chips("water", i, waters.map(w => [w, nice(w), ICON[w]]), s.water)}</div>` : ""}
