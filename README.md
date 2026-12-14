@@ -1,6 +1,6 @@
 # Roborock Buddy Card
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-roborock-buddy-card)](https://github.com/spikey1965/ha-roborock-buddy-card/releases/latest) [![Downloads](https://img.shields.io/github/downloads/spikey1965/ha-roborock-buddy-card/total)](https://github.com/spikey1965/ha-roborock-buddy-card/releases) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/) [![Validate](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-roborock-buddy-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-roborock-buddy-card)](https://github.com/spikey1965/ha-roborock-buddy-card/releases/latest) [![Downloads](https://img.shields.io/github/downloads/spikey1965/ha-roborock-buddy-card/total)](https://github.com/spikey1965/ha-roborock-buddy-card/releases) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
 A dashboard card for Roborock robot vacuums in Home Assistant. It shows a picture of your robot and its dock that follows what it's doing, in a clean or cartoon look (both free), plus the live map, tap-to-pick rooms, all the controls, dock and brush status, and a cleaning schedule you set up on the card itself.
 
@@ -78,17 +78,18 @@ Each programme you make is saved as a normal Home Assistant automation (named "R
 
 ### Marketplace (easiest)
 
-Click the button above. If asked, connect GitHub and click **Add**, then click **Install**. Or do it by hand:
+Roborock Buddy Card is in the default Marketplace (HACS) list, so you can search for it:
 
-1. Go to **Settings → Marketplace** and click **Add from link**. This asks you to connect GitHub.
-2. Paste `https://github.com/spikey1965/ha-roborock-buddy-card` and choose the type **Dashboard** if asked.
-3. Find **Roborock Buddy Card** under **New**, open it and click **Install**. Refresh your browser.
+1. Go to **Settings → Marketplace** and search for **Roborock Buddy Card**.
+2. Open it and click **Install**. Refresh your browser.
+
+Or click the button above, which opens the card in Marketplace for you.
 
 Marketplace installs version 1.1.3.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
-On a version older than 2026.11, Marketplace is still called HACS. Use **Download** in place of Install and **⋮ → Custom repositories** in place of Add from link.
+On a version older than 2026.11, Marketplace is still called HACS: search there and use **Download** in place of Install. If your HACS doesn't find it yet, add it by link instead: **⋮ → Custom repositories**, paste `https://github.com/spikey1965/ha-roborock-buddy-card` and choose the type **Dashboard**.
 
 ### By hand
 
