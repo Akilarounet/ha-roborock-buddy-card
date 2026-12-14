@@ -84,7 +84,7 @@ Click the button above. If asked, connect GitHub and click **Add**, then click *
 2. Paste `https://github.com/spikey1965/ha-roborock-buddy-card` and choose the type **Dashboard** if asked.
 3. Find **Roborock Buddy Card** under **New**, open it and click **Install**. Refresh your browser.
 
-Marketplace installs version 1.1.2.
+Marketplace installs version 1.1.3.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
@@ -93,7 +93,7 @@ On a version older than 2026.11, Marketplace is still called HACS. Use **Downloa
 ### By hand
 
 1. Download `roborock-buddy-card.js` from the [latest release](https://github.com/spikey1965/ha-roborock-buddy-card/releases) and copy it to `config/www/roborock-buddy-card/`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.2`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/roborock-buddy-card/roborock-buddy-card.js?v=1.1.3`, type **JavaScript module**.
 3. Refresh your browser.
 
 ## Add the card
