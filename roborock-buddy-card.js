@@ -585,6 +585,7 @@ const I18N = {
     "Quiet": "Calme", "Balanced": "Équilibré", "Turbo": "Turbo", "Max": "Max", "Max+": "Max+", "Off": "Désactivé",
     "Low": "Faible", "Medium": "Moyen", "High": "Élevé", "Mild": "Doux", "Moderate": "Modéré", "Intense": "Intense",
     "Standard": "Standard", "Deep": "Approfondi", "Deep+": "Approfondi+", "Fast": "Rapide", "Gentle": "Doux", "Strong": "Fort",
+    "Slight": "Très faible", "Extreme": "Extrême", "Last run": "Dernier nettoyage",
     // zones, walls, no-go zones
     "Tap for a 1 m box, or drag one over the bit to clean": "Touchez pour un rectangle de 1 m, ou tracez-en un sur la partie à nettoyer",
     "Drag another, or press Clean": "Tracez-en un autre, ou appuyez sur Nettoyer", "Too small. Drag a bigger box": "Trop petit. Tracez un rectangle plus grand",
